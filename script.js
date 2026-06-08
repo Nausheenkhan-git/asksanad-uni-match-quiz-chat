@@ -87,11 +87,10 @@ function showResults() {
   
   const matches = generateMatches(answers);
   
-  // Debug: log matches to console
-  console.log('Generated matches:', matches);
+  
+  
   
   const matchesHtml = matches.map(m => {
-    // Make sure all properties exist with fallbacks
     const uniName = m.university || m.name || 'University';
     const matchPercent = m.matchPercent || m.match || 85;
     const reason = m.reason || 'Based on your preferences';
@@ -109,7 +108,6 @@ function showResults() {
   
   document.getElementById('matches').innerHTML = matchesHtml;
   
-  // Generate smart AI prompt based on answers
   const promptText = generateAIPrompt(answers);
   document.getElementById('ai-prompt').innerText = promptText;
   
@@ -126,8 +124,6 @@ function generateMatches(answers) {
   const field = answers[0];
   const region = answers[1];
   const scholarship = answers[3];
-  
-  // Comprehensive university database with correct property names
   const universityDB = {
     "Computer Science & IT": [
       { 
@@ -210,8 +206,8 @@ function generateMatches(answers) {
       }
     ]
   };
-  
-  // Get matches for the selected field, or default to CS if field not found
+
+
   let matches = universityDB[field] || universityDB["Computer Science & IT"];
   
   // Make a copy so we don't modify the original
@@ -257,11 +253,11 @@ function generateAIPrompt(answers) {
   return `I'm interested in ${field}, prefer studying in ${region}, with ${scholarship.toLowerCase()}. My budget is ${budget}. I want ${research.toLowerCase()}, and ${extracurricular.toLowerCase()}. Can you recommend 3 specific universities with scholarship details, application deadlines, and admission requirements?`;
 }
 
-// Make sure we have a restart button handler even if it doesn't exist yet
+
 document.addEventListener('DOMContentLoaded', () => {
   buildQuestion();
   
-  // Handle restart button if it exists
+  // Handle restart button 
   const restartBtn = document.getElementById('restart-btn');
   if (restartBtn) {
     restartBtn.onclick = () => {
