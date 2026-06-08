@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask Sanad - University Match Quiz (Prototype)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="quiz-container">
+    <div class="brand">
+      <h1>🎓 Ask Sanad</h1>
+      <p>AI-powered university discovery</p>
+    </div>
+
+    <div class="quiz-card">
+      <div id="question-container">
+        <div class="progress-info">
+          <span id="question-counter">Question 1 of 10</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress">
+          <div id="progress-bar"></div>
+        </div>
+        <h2 id="question-text"></h2>
+        <div id="options-container"></div>
+      </div>
+
+      <div id="result-container" style="display: none;">
+        <h2>🎉 Your personalized university matches</h2>
+        <div id="matches"></div>
+        <div class="chat-prompt">
+          <p><strong>🤖 Ready to chat with SANAD AI?</strong></p>
+          <p>Copy this prompt and paste it in the chat:</p>
+          <div id="ai-prompt" class="ai-prompt"></div>
+          <div style="margin-top: 1rem;">
+            <button id="restart-btn">🔄 Start Over</button>
+            <a href="https://www.asksanad.com" target="_blank" class="chat-link">💬 Go to Ask Sanad Chat →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
